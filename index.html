@@ -11,9 +11,9 @@
 <meta property="og:image" content="https://sumit-kolpe.github.io/saheli-website/assets/ride.jpg">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/ride.jpg" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=ride2">
 <script defer src="weeks.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=ride2"></script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to simulation</a>
@@ -33,48 +33,36 @@
   </div>
   <div class="base wrap"><span>By Sumit Kolpe</span><a href="#study">Explore the data &nbsp; ↓</a></div>
 </section>
-<section id="story" class="light">
- <div class="wrap layout">
-  <div class="story-copy">
-   <div class="eyebrow"><i></i> The prototype</div>
-   <h2>One word.<br><em>A circle of care.</em></h2>
-   <p>Imagine a ride home that starts to feel wrong. Follow what happens when she says “help.”</p>
-   <div id="steps" aria-label="Simulation steps">
-     <button type="button" aria-pressed="true"><span>01</span>She speaks <b>→</b></button>
-     <button type="button" aria-pressed="false"><span>02</span>Her circle gets a location <b>→</b></button>
-     <button type="button" aria-pressed="false"><span>03</span>Someone responds <b>→</b></button>
+<section id="story" class="light" aria-labelledby="story-title">
+ <div class="wrap">
+  <div class="story-head">
+   <div><div class="eyebrow"><i></i> Interactive prototype</div>
+    <h2 id="story-title">One word. <em>A circle of care.</em></h2></div>
+   <p>Follow Mira’s ride home through her eyes, her sister’s phone and a police station dashboard.</p>
+  </div>
+  <div class="theatre" aria-label="Saheli walkthrough" role="group">
+   <div class="filmbar">
+    <span class="simstamp">Fictional simulation</span>
+    <button type="button" id="watch" aria-pressed="false">▶ &nbsp; Play story</button>
    </div>
-   <p class="fine">I also designed a simulated call and a screen that looks powered off for moments when discretion matters.</p>
-  </div>
-  <div class="stage" data-step="0">
-    <div class="stagebar"><span class="eyebrow">Illustration</span><span id="count">01 / 03</span></div>
-    <div id="scene" aria-hidden="true">
-     <div class="voice"><div id="wave"></div><div>“Help.”</div></div>
-     <div class="map">
-       <svg viewBox="0 0 500 320" preserveAspectRatio="xMidYMid slice">
-        <defs><pattern id="grid" width="94" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-          <path d="M0 0H94V68H0Z M32 0V68 M0 45H94" stroke="#315358" stroke-width="2" fill="none"/>
-        </pattern></defs>
-        <rect width="500" height="320" fill="url(#grid)"/>
-        <g fill="none" stroke-linecap="round">
-         <path d="M-30 50Q161 196 273 51T531 26" stroke="#176063" stroke-width="25"/>
-         <path d="M-90 289L530 38M21 -10L147 336M320 -10L468 345M80 85L451 300" stroke="#557278" stroke-width="6"/>
-         <path class="route" pathLength="1" d="M92 242L268 171L236 90L371 36" stroke="#ffb28e" stroke-width="5"/>
-        </g>
-        <circle cx="92" cy="242" r="8" fill="#fff5e7"/>
-        <circle cx="371" cy="36" r="29" fill="#ffb28e" opacity=".2"/>
-        <circle cx="371" cy="36" r="10" fill="#ffb28e" stroke="#fff5e7" stroke-width="3"/>
-       </svg>
-       <div class="note"><b>Saheli</b><br>Location shared with 5 trusted contacts</div>
+   <div class="frames" id="frames" role="group" aria-label="Choose a scene"></div>
+   <div class="film">
+    <div class="narration">
+     <div class="scene-copy" aria-live="polite" aria-atomic="true">
+      <div id="roleName"></div>
+      <h3 id="sceneTitle">A late ride home.</h3>
+      <p id="storyText">Mira feels uneasy in her cab. She taps Fake Call. Her phone rings as if her sister were calling.</p>
      </div>
-     <div class="reply"><div class="avatar">A</div><small>Asha · Sister</small><div>“I’m here.<br>Stay with me.”</div></div>
+     <div class="choices">
+      <div class="actionrow"><button type="button" id="storyBack" aria-label="Previous scene">←</button><button type="button" class="cta" id="storyNext">Answer fake call →</button></div>
+      <button type="button" id="otherPath">Skip the call, use voice only</button>
+     </div>
     </div>
-    <div class="stagebottom">
-     <p id="caption" aria-live="polite">Her voice starts the alert. She can leave her phone in her bag.</p>
-     <button type="button" id="next" class="cta">Next step &nbsp; →</button>
-    </div>
+    <div id="sceneArt" aria-label="Simulated screens"></div>
+   </div>
+   <noscript>This interactive story requires JavaScript. Saheli’s proposed voice alert connects five nearby contacts, the nearest police station and an ambulance with a moving location.</noscript>
   </div>
-  <p class="disclaimer fine">Fictional simulation only. This site cannot hear you, locate you or call emergency services.</p>
+  <p class="simulation-note">All names, locations and response events are fictional. This page cannot listen, record, track a device or contact emergency services.</p>
  </div>
 </section>
 <section id="people">
