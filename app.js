@@ -66,9 +66,9 @@ function storyFrame(index) {
       <small>Try another signal</small>${switcher(triggers,trigger,"trigger")}</div>`];
     case 3: return ["Who’s closest?", "Saheli calls and alerts her five nearest trusted contacts, starting with Asha. All five receive a link to Mira’s moving location.", "See police alert →", "",
       board("Call & location alerts", "Nearest first", `<div class="people-list">${contacts.map(([n,r,d],i)=>`<div style="--delay:${i*.32}s"><span class="initial">${n[0]}</span><div><b>${n}</b><small>${r}</small></div><span>${d} km</span><b>${i?"Sent ✓":"Answered"}</b></div>`).join("")}</div><div class="sister-note">Asha &nbsp; · &nbsp; “I can see you moving. I’m here.”</div>`)];
-    case 4: return ["Straight to the station.", "An alarm appears directly on the nearest police dashboard. The nearest ambulance team gets the same moving location."+(hasCall?" The officer can review the call.":""),
+    case 4: return ["Straight to the station.", "The alert goes directly to the nearest police station’s dashboard. The nearest ambulance team sees the same moving location."+(hasCall?" The officer can review the recorded call.":""),
       "Acknowledge alert →", "",
-      board("River station", "● New alert", `<div class="ticket">${alertKey} · ${triggers[trigger]} <span>Ambulance notified ✓</span></div>
+      board("River station", "● Incoming alarm", `<div class="ticket">${alertKey} · ${triggers[trigger]} <span>Ambulance notified ✓</span></div>
       ${journeyMap(0)}<div class="mapfooter">Mira · GPS updating <span>Bridge → Market Rd</span></div>
       ${hasCall?`<details class="attachment"><summary>Call recording attached · View transcript</summary><div>“${cabLine}”</div></details>`:'<div class="attachment">No prior call · No recording attached</div>'}`)];
     case 5: return ["The screen goes dark.", "Someone tries to switch off Mira’s phone. The simulated shutdown leaves the device powered on. Her circle and responders still see the cab move.", "Dispatch units →", "",
@@ -119,7 +119,14 @@ function draw(index) {
   sceneArt.innerHTML = `<div class="screen-inner">${art}</div>`;
   setPlayback(playing && scene < 8);
 }
-function manual(index){setPlayback(false);draw(index);}
+function frameStory() {
+  const stage = $(".theatre");
+  const box = stage.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > window.innerHeight) {
+    stage.scrollIntoView({block:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  }
+}
+function manual(index){setPlayback(false);draw(index);frameStory();}
 function advance(){manual(scene===9?2:scene===8?0:scene+1);}
 function alternate(){
   if(scene===0){hasCall=false;manual(2);}
@@ -151,6 +158,7 @@ other.addEventListener("click",()=>{alternate();if(other.hidden)$("#storyNext").
 $("#watch").addEventListener("click",()=>{
   if(scene>=8)draw(0);
   setPlayback(!playing);
+  if(playing)frameStory();
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)setPlayback(false);});
 draw(0);

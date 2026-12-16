@@ -159,6 +159,7 @@ footer .brand{font-size:28px}
 .desk{width:min(100%,434px);flex-direction:column;align-items:stretch;padding:20px;background:#061e22;border:1px solid #79a59d88;border-radius:18px;font-size:14px;box-shadow:0 10px 30px #00191852}
 .desk-head{margin-bottom:12px;gap:8px}
 .desk-head strong{font:600 12px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:0;color:#a4e6cd}
+.desk-head:has(+ .ticket) strong{color:#ffd5c4;border-radius:12px;background:#63332b;padding:3px 9px}
 .people-list>div{gap:12px;border-top:1px solid #385153;padding:7px 0;animation:reveal .4s var(--delay) both}
 .initial,.responder b{width:32px;height:32px;flex:none}
 .people-list small,.tracking small,.bubble small{display:block;font-size:12px}
