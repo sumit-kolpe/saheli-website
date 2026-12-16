@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saheli — When she can’t reach her phone</title>
+<meta name="description" content="A voice-first women’s safety prototype and a public study of reporting volume. Explore Saheli with Sumit Kolpe.">
+<meta name="theme-color" content="#031517">
+<meta property="og:title" content="Saheli — When she can’t reach her phone">
+<meta property="og:description" content="Follow a voice signal, meet the people behind the idea and explore 26 weeks of forecast results.">
+<meta property="og:image" content="https://sumit-kolpe.github.io/saheli-website/assets/ride.jpg">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/ride.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="weeks.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to simulation</a>
+<main>
+<section id="top" class="hero">
+  <img class="ride" src="assets/ride.jpg" width="1672" height="941" alt="A woman looking out of a rain-streaked car window on her way home at night." fetchpriority="high">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="37" height="37">Saheli</a>
+    <nav aria-label="Main"><a href="#story">How it works</a><a href="#people">Origins</a><a href="#study">Research</a></nav>
+    <a class="outline" href="https://github.com/sumit-kolpe/saheli-public-safety-analytics">View GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="intro wrap">
+    <div class="eyebrow"><i></i> A women’s safety project</div>
+    <h1>What if she<br>can’t reach<br><em>her phone?</em></h1>
+    <p>I built Saheli so a woman could ask for help with her voice, even with her phone out of reach.</p>
+    <a class="cta" href="#story"><span class="play" aria-hidden="true">▶</span> Follow the signal</a>
+  </div>
+  <div class="base wrap"><span>By Sumit Kolpe</span><a href="#study">Explore the data &nbsp; ↓</a></div>
+</section>
+<section id="story" class="light">
+ <div class="wrap layout">
+  <div class="story-copy">
+   <div class="eyebrow"><i></i> The prototype</div>
+   <h2>One word.<br><em>A circle of care.</em></h2>
+   <p>Imagine a ride home that starts to feel wrong. Follow what happens when she says “help.”</p>
+   <div id="steps" aria-label="Simulation steps">
+     <button type="button" aria-pressed="true"><span>01</span>She speaks <b>→</b></button>
+     <button type="button" aria-pressed="false"><span>02</span>Her circle gets a location <b>→</b></button>
+     <button type="button" aria-pressed="false"><span>03</span>Someone responds <b>→</b></button>
+   </div>
+   <p class="fine">I also designed a simulated call and a screen that looks powered off for moments when discretion matters.</p>
+  </div>
+  <div class="stage" data-step="0">
+    <div class="stagebar"><span class="eyebrow">Illustration</span><span id="count">01 / 03</span></div>
+    <div id="scene" aria-hidden="true">
+     <div class="voice"><div id="wave"></div><div>“Help.”</div></div>
+     <div class="map">
+       <svg viewBox="0 0 500 320" preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id="grid" width="94" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+          <path d="M0 0H94V68H0Z M32 0V68 M0 45H94" stroke="#315358" stroke-width="2" fill="none"/>
+        </pattern></defs>
+        <rect width="500" height="320" fill="url(#grid)"/>
+        <g fill="none" stroke-linecap="round">
+         <path d="M-30 50Q161 196 273 51T531 26" stroke="#176063" stroke-width="25"/>
+         <path d="M-90 289L530 38M21 -10L147 336M320 -10L468 345M80 85L451 300" stroke="#557278" stroke-width="6"/>
+         <path class="route" pathLength="1" d="M92 242L268 171L236 90L371 36" stroke="#ffb28e" stroke-width="5"/>
+        </g>
+        <circle cx="92" cy="242" r="8" fill="#fff5e7"/>
+        <circle cx="371" cy="36" r="29" fill="#ffb28e" opacity=".2"/>
+        <circle cx="371" cy="36" r="10" fill="#ffb28e" stroke="#fff5e7" stroke-width="3"/>
+       </svg>
+       <div class="note"><b>Saheli</b><br>Location shared with 5 trusted contacts</div>
+     </div>
+     <div class="reply"><div class="avatar">A</div><small>Asha · Sister</small><div>“I’m here.<br>Stay with me.”</div></div>
+    </div>
+    <div class="stagebottom">
+     <p id="caption" aria-live="polite">Her voice starts the alert. She can leave her phone in her bag.</p>
+     <button type="button" id="next" class="cta">Next step &nbsp; →</button>
+    </div>
+  </div>
+  <p class="disclaimer fine">Fictional simulation only. This site cannot hear you, locate you or call emergency services.</p>
+ </div>
+</section>
+<section id="people">
+ <div class="wrap">
+   <div class="eyebrow"><i></i> What shaped Saheli</div>
+   <div class="origin">
+    <h2>I started by<br><em>listening.</em></h2>
+    <div><p>My early conversations and prototype work in Pune shaped two priorities. Make it easy to ask for help. Let a person on the other end see where to respond.</p>
+    <div class="figures"><div><strong>75</strong>women in discovery<br>and testing</div><div><strong>60</strong>police stations<br>providing feedback</div></div>
+    <small>From my field notes · Participation does not imply deployment.</small></div>
+   </div>
+   <div class="patent"><div><div class="eyebrow">Published Indian patent application</div><a href="https://www.ipindia.gov.in/pages/patents/e-services/track-status">No. 202621056643 ↗</a></div>
+   <p>My application describes Saheli’s core approach to distress detection and coordinated response. I keep that implementation private and share the analytics below.</p></div>
+ </div>
+</section>
+<section id="study" class="light">
+ <div class="wrap">
+   <div class="eyebrow"><i></i> Public research &nbsp; / &nbsp; Chicago</div>
+   <div class="studytitle"><h2>Can we plan for<br><em>the week ahead?</em></h2>
+   <p>I compared seven ways to forecast the number of reports marked domestic across 77 Chicago areas. I used public records to study workload. The results say nothing about any individual’s risk.</p></div>
+   <div class="chart">
+    <div class="charttop">
+     <div><strong>5.15%</strong><p>lower average error than the best rolling baseline</p></div>
+     <div class="legend"><span>Poisson model &nbsp;<b>2.63</b></span><span>13-week average &nbsp;<b>2.77</b></span></div>
+    </div>
+    <div class="axis">Mean absolute error · reports per area-week · lower is better</div>
+    <div class="plot">
+     <div class="labels" aria-hidden="true"><span>3.5</span><span>3.0</span><span>2.5</span><span>2.0</span></div>
+     <div class="lines"><svg id="graph" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Weekly forecast error. The Poisson model was more accurate in 21 of 26 weeks."></svg>
+      <input id="week" type="range" min="0" max="25" value="10" aria-label="Inspect a week">
+     </div>
+    </div>
+    <div class="axis dates"><span>Oct 2024</span><span>Jan 2025</span><span>Mar 2025</span></div>
+    <div class="readout"><button type="button" aria-label="Previous week" id="prev">←</button>
+     <output for="week" id="detail" aria-live="polite"></output><button type="button" aria-label="Next week" id="forward">→</button>
+    </div>
+    <noscript><a href="https://github.com/sumit-kolpe/saheli-public-safety-analytics/blob/main/evidence/backtest.csv">Read the weekly data</a></noscript>
+   </div>
+   <div class="takeaways">
+    <div><strong>21 <em>of 26</em></strong><p>weeks favored the Poisson model. In the other five, the simple average performed better.</p></div>
+    <div><strong>88.51%</strong><p>of observations fell inside my 90% prediction intervals. I’d test calibration again before using these forecasts for planning.</p></div>
+   </div>
+   <a class="source" href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2">City of Chicago · Historical report data ↗</a>
+ </div>
+</section>
+<section id="engineering"><div class="wrap">
+ <div class="eyebrow"><i></i> The engineering &nbsp; / &nbsp; Synthetic benchmark</div>
+ <div class="origin"><div><h2>Every row<br><em>accounted for.</em></h2>
+ <p>I stress-tested the pipeline with artificial records. Precomputing daily totals gave me the same 132 results in a fraction of the query time.</p></div>
+ <div class="benchmark">
+   <strong>11,051,000</strong><span>synthetic rows in</span>
+   <div class="counts"><span>Valid <b>11M</b></span><span>Duplicates <b>50K</b></span><span>Invalid <b>1K</b></span></div>
+   <div class="barlabel">Full scan <b>795.9 ms</b></div><div class="bar"></div>
+   <div class="barlabel">Daily summary <b>17.9 ms</b></div><div class="bar short"></div>
+   <small>Median of seven local runs · Query time only</small>
+ </div></div>
+ <a class="cta" href="https://github.com/sumit-kolpe/saheli-public-safety-analytics">Explore my code &amp; results &nbsp; ↗</a>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt="">Saheli</a><a href="https://www.linkedin.com/in/sumitkolpe1008/">Sumit Kolpe ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
